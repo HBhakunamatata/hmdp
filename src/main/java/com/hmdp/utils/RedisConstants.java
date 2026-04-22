@@ -7,6 +7,9 @@ public class RedisConstants {
     public final static String LOGIN_TOKEN_KEY = "hmdp:user:login:token:";
     public final static long LOGIN_TOKEN_TTL = 30 * 60;
 
+    public final static String SHOP_TYPE_LIST_KEY = "hmdp:shopType:list";
+    public final static long SHOP_TYPE_LIST_TTL = -1;
+
     public static final Long CACHE_NULL_TTL = 2L;
 
     public static final Long CACHE_SHOP_TTL = 30L;
