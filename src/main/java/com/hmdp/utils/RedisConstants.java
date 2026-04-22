@@ -1,10 +1,11 @@
 package com.hmdp.utils;
 
 public class RedisConstants {
-    public static final String LOGIN_CODE_KEY = "login:code:";
-    public static final Long LOGIN_CODE_TTL = 2L;
-    public static final String LOGIN_USER_KEY = "login:token:";
-    public static final Long LOGIN_USER_TTL = 36000L;
+
+    public final static String LOGIN_CODE_KEY = "hmdp:user:login:code:";
+    public final static long LOGIN_CODE_TTL = 30;
+    public final static String LOGIN_TOKEN_KEY = "hmdp:user:login:token:";
+    public final static long LOGIN_TOKEN_TTL = 30 * 60;
 
     public static final Long CACHE_NULL_TTL = 2L;
 

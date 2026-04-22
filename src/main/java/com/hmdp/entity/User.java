@@ -1,5 +1,6 @@
 package com.hmdp.entity;
 
+import cn.hutool.core.util.RandomUtil;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
@@ -61,6 +62,14 @@ public class User implements Serializable {
      * 更新时间
      */
     private LocalDateTime updateTime;
+
+
+    public static User createUserWithPhone(String phone) {
+        User user = new User();
+        user.setPhone(phone);
+        user.setNickName("user_" + RandomUtil.randomString(10));
+        return user;
+    }
 
 
 }
