@@ -13,4 +13,6 @@ import com.hmdp.entity.Shop;
  */
 public interface IShopService extends IService<Shop> {
 
+    Shop queryById(long id);
+
 }
