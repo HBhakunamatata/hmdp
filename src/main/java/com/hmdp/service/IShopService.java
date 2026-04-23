@@ -15,4 +15,6 @@ public interface IShopService extends IService<Shop> {
 
     Shop queryById(long id);
 
+    void update(Shop shop);
+
 }
