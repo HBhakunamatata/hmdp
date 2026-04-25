@@ -2,9 +2,8 @@ package com.hmdp.utils;
 
 
 import cn.hutool.core.util.RandomUtil;
-import org.springframework.util.DigestUtils;
-
 import java.nio.charset.StandardCharsets;
+import org.springframework.util.DigestUtils;
 
 public class PasswordEncoder {
 

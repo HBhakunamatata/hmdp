@@ -7,25 +7,34 @@ public class RedisConstants {
     public final static String LOGIN_TOKEN_KEY = "hmdp:user:login:token:";
     public final static long LOGIN_TOKEN_TTL = 30 * 60;
 
-    public static final String SHOP_CACHE_KEY = "hmdp:shop:cache:";
-    public static final long SHOP_CACHE_TTL = 60 * 2;
-
-    public static final long SHOP_NULL_TTL = 60;
-
     public final static String SHOP_TYPE_LIST_KEY = "hmdp:shopType:list";
     public final static long SHOP_TYPE_LIST_TTL = -1;
 
-    public static final Long CACHE_NULL_TTL = 2L;
+    /**
+     * 实体缓存：1小时
+     */
+    public static final String ENTITY_CACHE_KEY_PREFIX = "hmdp:shop:cache:";
+    public static final long ENTITY_CACHE_TTL = 60 * 60;
 
-    public static final Long CACHE_SHOP_TTL = 30L;
-    public static final String CACHE_SHOP_KEY = "cache:shop:";
+    /**
+     * 空值：防止缓存穿透
+     * 120s 防止库中新增数据后长期不可见
+     */
+    public static final String CACHE_THROUGH_NULL_VALUE = "NULL";
+    public static final long CACHE_THROUGH_NULL_TTL = 60 * 2;
 
-    public static final String LOCK_SHOP_KEY = "lock:shop:";
-    public static final Long LOCK_SHOP_TTL = 10L;
+    /**
+     * 更新缓存的锁
+     */
+    public static final String CACHE_REFRESH_LOCK_PREFIX = "hmdp:shop:lock:";
+    public static final long CACHE_REFRESH_LOCK_TTL = 8;
 
-    public static final String SECKILL_STOCK_KEY = "seckill:stock:";
-    public static final String BLOG_LIKED_KEY = "blog:liked:";
-    public static final String FEED_KEY = "feed:";
-    public static final String SHOP_GEO_KEY = "shop:geo:";
-    public static final String USER_SIGN_KEY = "sign:";
+    /**
+     * 逻辑过期设置
+     * P-TTL 1小时
+     * L-TTL 30分钟
+     */
+    public static final long LOGIC_EXPIRE_PHYSICAL_TTL = 60 * 60;
+    public static final long LOGIC_EXPIRE_LOGIC_TTL = 30 * 60;
+
 }

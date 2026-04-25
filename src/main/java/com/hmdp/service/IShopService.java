@@ -17,4 +17,6 @@ public interface IShopService extends IService<Shop> {
 
     void update(Shop shop);
 
+    void addHotShop(long id);
+
 }

@@ -1,6 +1,7 @@
 package com.hmdp.service.impl;
 
 import static com.hmdp.utils.RedisConstants.SHOP_TYPE_LIST_KEY;
+
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.json.JSONUtil;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
