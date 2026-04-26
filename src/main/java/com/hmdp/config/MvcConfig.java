@@ -29,7 +29,8 @@ public class MvcConfig implements WebMvcConfigurer {
                 "/shop-type/**",
                 "/voucher/**",
                 "/upload/**",
-                "/blog/hot"
+                "/blog/hot",
+                "/voucher-order/**"
             );
     }
 }

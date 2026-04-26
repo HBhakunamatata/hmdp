@@ -81,7 +81,6 @@ public class CacheUtil {
         LocalDateTime logicalExpireTime = LocalDateTime.now().plusSeconds(unit.toSeconds(logicalExpiryTime) + randomOffset);
         logicExpireData.setExpireTime(logicalExpireTime);
 
-
         // 3.【关键】物理过期时间一定要比逻辑过期时间长！
         // 比如逻辑过期是 30min，物理 TTL 可以设为 60min，确保异步重建有充足时间执行
         long physicalTTL = unit.toSeconds(logicalExpiryTime) * 2 + randomOffset;

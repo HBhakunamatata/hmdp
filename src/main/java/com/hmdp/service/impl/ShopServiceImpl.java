@@ -2,6 +2,7 @@ package com.hmdp.service.impl;
 
 import static com.hmdp.utils.RedisConstants.ENTITY_CACHE_KEY_PREFIX;
 import static com.hmdp.utils.RedisConstants.ENTITY_CACHE_TTL;
+import static com.hmdp.utils.RedisConstants.LOGIC_EXPIRE_LOGIC_TTL;
 import static com.hmdp.utils.RedisConstants.LOGIC_EXPIRE_PHYSICAL_TTL;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -35,7 +36,7 @@ public class ShopServiceImpl extends ServiceImpl<ShopMapper, Shop> implements IS
     @Override
     public Shop queryById(long id) {
 //        return cacheUtil.getByIdWithMutex(ENTITY_CACHE_KEY_PREFIX, id, Shop.class, this::getById, ENTITY_CACHE_TTL, TimeUnit.SECONDS, CACHE_REFRESH_LOCK_PREFIX);
-        return cacheUtil.getByIdWithLogicalExpiry(ENTITY_CACHE_KEY_PREFIX, id, Shop.class, this::getById, ENTITY_CACHE_TTL, TimeUnit.SECONDS);
+        return cacheUtil.getByIdWithLogicalExpiry(ENTITY_CACHE_KEY_PREFIX, id, Shop.class, this::getById, LOGIC_EXPIRE_LOGIC_TTL, TimeUnit.SECONDS);
     }
 
     @Override
