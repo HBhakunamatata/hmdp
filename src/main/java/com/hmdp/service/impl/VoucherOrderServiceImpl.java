@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.hmdp.entity.SeckillVoucher;
 import com.hmdp.entity.VoucherOrder;
+import com.hmdp.exception.BusinessException;
 import com.hmdp.mapper.VoucherMapper;
 import com.hmdp.mapper.VoucherOrderMapper;
 import com.hmdp.service.ISeckillVoucherService;
@@ -45,11 +46,11 @@ public class VoucherOrderServiceImpl extends ServiceImpl<VoucherOrderMapper, Vou
         // 判断是否在活动期间
         LocalDateTime now = LocalDateTime.now(ZoneId.of("+8"));
         if (voucher.getBeginTime().isAfter(now) || voucher.getEndTime().isBefore(now)) {
-            throw new RuntimeException("voucher has been expired");
+            throw new BusinessException("voucher has been expired");
         }
         // 判断余额是否大于0
         if (voucher.getStock() <= 0) {
-            throw new RuntimeException("voucher has not enough stock");
+            throw new BusinessException("voucher has not enough stock");
         }
 
         Long userId = UserHolder.getUser().getId();
@@ -70,7 +71,7 @@ public class VoucherOrderServiceImpl extends ServiceImpl<VoucherOrderMapper, Vou
         queryWrapper.eq(VoucherOrder::getUserId, userId);
         List<VoucherOrder> list = this.list(queryWrapper);
         if (!list.isEmpty()) {
-            throw new RuntimeException("voucher has been sold by user");
+            throw new BusinessException("voucher has been sold by user");
         }
 
         // 减少库存，创建订单
@@ -81,7 +82,7 @@ public class VoucherOrderServiceImpl extends ServiceImpl<VoucherOrderMapper, Vou
         boolean updated = seckillVoucherService.update(updateWrapper);
 
         if (!updated) {
-            throw new RuntimeException("voucher has not enough stock");
+            throw new BusinessException("voucher has not enough stock");
         }
 
         VoucherOrder voucherOrder = new VoucherOrder();
