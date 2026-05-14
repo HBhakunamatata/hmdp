@@ -37,4 +37,9 @@ public class RedisConstants {
     public static final long LOGIC_EXPIRE_PHYSICAL_TTL = 60 * 60;
     public static final long LOGIC_EXPIRE_LOGIC_TTL = 30 * 60;
 
+    /**
+     * 秒杀优惠劵的库存
+     */
+    public static final String SECKILL_VOUCHER_STOCK_KEY = "hmdp:seckill:stock:";
+
 }

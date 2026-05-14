@@ -1,5 +1,7 @@
 package com.hmdp.service.impl;
 
+import static com.hmdp.utils.RedisConstants.SECKILL_VOUCHER_STOCK_KEY;
+
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.hmdp.dto.Result;
 import com.hmdp.entity.SeckillVoucher;
@@ -9,6 +11,8 @@ import com.hmdp.service.ISeckillVoucherService;
 import com.hmdp.service.IVoucherService;
 import java.util.List;
 import javax.annotation.Resource;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -25,6 +29,8 @@ public class VoucherServiceImpl extends ServiceImpl<VoucherMapper, Voucher> impl
 
     @Resource
     private ISeckillVoucherService seckillVoucherService;
+    @Autowired
+    private StringRedisTemplate stringRedisTemplate;
 
     @Override
     public Result queryVoucherOfShop(Long shopId) {
@@ -46,5 +52,13 @@ public class VoucherServiceImpl extends ServiceImpl<VoucherMapper, Voucher> impl
         seckillVoucher.setBeginTime(voucher.getBeginTime());
         seckillVoucher.setEndTime(voucher.getEndTime());
         seckillVoucherService.save(seckillVoucher);
+
+        // 在redis中添加voucher的stock信息
+        addStock2Redis(seckillVoucher.getVoucherId(), seckillVoucher.getStock());
+    }
+
+    private void addStock2Redis(Long voucherId, Integer stock) {
+        stringRedisTemplate.opsForValue()
+            .set(SECKILL_VOUCHER_STOCK_KEY + voucherId, stock.toString());
     }
 }
